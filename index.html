@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="phone-wrap">
+    <div class="screen" id="screen">
+
+      <!-- STATUS BAR -->
+      <div class="status-bar">
+        <span class="status-time" id="statusTime">9:41</span>
+        <div class="status-icons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+            <rect x="0" y="3" width="3" height="9" rx="0.8" opacity="0.3"/>
+            <rect x="4.5" y="2" width="3" height="10" rx="0.8" opacity="0.5"/>
+            <rect x="9" y="1" width="3" height="11" rx="0.8" opacity="0.7"/>
+            <rect x="13.5" y="0" width="3" height="12" rx="0.8"/>
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+            <path d="M8 2.4C5.6 2.4 3.5 3.4 2 5L0 3C2.1 1.1 4.9 0 8 0s5.9 1.1 8 3l-2 2C12.5 3.4 10.4 2.4 8 2.4z" opacity="0.4"/>
+            <path d="M8 6c-1.4 0-2.6.6-3.5 1.5L3 6C4.3 4.8 6.1 4 8 4s3.7.8 5 2l-1.5 1.5C10.6 6.6 9.4 6 8 6z" opacity="0.7"/>
+            <circle cx="8" cy="10" r="2"/>
+          </svg>
+          <div class="battery-icon">
+            <div class="battery-body">
+              <div class="battery-fill"></div>
+            </div>
+            <div class="battery-tip"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEADER -->
+      <header class="app-header">
+        <div class="greeting-block">
+          <p class="greeting-sub">Welcome back,</p>
+          <h1 class="greeting-name">Nimra Umer</h1>
+        </div>
+        <button class="menu-btn" id="themeToggleBtn" aria-label="Toggle theme">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <!-- SEARCH BAR -->
+      <div class="search-row">
+        <div class="search-pill" id="searchPill">
+          <svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="6"/><path d="M15 15l-3.5-3.5"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search city…" autocomplete="off"/>
+          <button id="searchClearBtn" class="pill-clear">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 4L4 12M4 4l8 8"/>
+            </svg>
+          </button>
+        </div>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+
+      <!-- LOADER -->
+      <div class="loader-state" id="loaderState">
+        <div class="pulse-ring"></div>
+        <p>Fetching weather…</p>
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-state hidden" id="errorState">
+        <div class="error-ico">⚡</div>
+        <p id="errorText">Something went wrong.</p>
+        <button id="retryBtn">Retry</button>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content hidden" id="content">
+
+        <!-- MAIN WEATHER CARD -->
+        <div class="weather-card" id="weatherCard">
+          <div class="card-top-row">
+            <div class="card-date-condition">
+              <p class="card-date" id="cardDate">—</p>
+              <p class="card-condition" id="cardCondition">—</p>
+            </div>
+            <div class="card-icon-wrap" id="cardIconWrap">
+              <img id="mainWeatherIcon" src="" alt="" />
+            </div>
+          </div>
+          <div class="temp-block">
+            <span id="mainTemp">—</span>
+            <span class="deg">°C</span>
+          </div>
+        </div>
+
+        <!-- STATS ROW -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon-wrap">
+              <!-- wind -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+              </svg>
+            </div>
+            <p class="stat-val" id="windVal">—</p>
+            <p class="stat-lbl">Wind</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-icon-wrap">
+              <!-- humidity -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <p class="stat-val" id="humidityVal">—</p>
+            <p class="stat-lbl">Humidity</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-icon-wrap">
+              <!-- rain -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <line x1="8" y1="19" x2="8" y2="21"/><line x1="8" y1="13" x2="8" y2="15"/>
+                <line x1="16" y1="19" x2="16" y2="21"/><line x1="16" y1="13" x2="16" y2="15"/>
+                <line x1="12" y1="21" x2="12" y2="23"/><line x1="12" y1="15" x2="12" y2="17"/>
+                <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+              </svg>
+            </div>
+            <p class="stat-val" id="rainVal">—</p>
+            <p class="stat-lbl">Rain</p>
+          </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs-row">
+          <button class="tab active" data-tab="today">Today</button>
+          <button class="tab" data-tab="tomorrow">Tomorrow</button>
+          <button class="tab" data-tab="next3">Next 3 Days</button>
+          <div class="tab-dot" id="tabDot"></div>
+        </div>
+
+        <!-- TODAY PANEL -->
+        <div class="tab-panel" id="panel-today">
+          <div class="hourly-row" id="hourlyRow"><!-- JS --></div>
+          <!-- CHART CARD -->
+          <div class="chart-card" id="chartCard">
+            <canvas id="waveChart"></canvas>
+            <div class="chart-tooltip" id="chartTooltip">
+              <span id="chartTooltipTime">—</span>
+              <span id="chartTooltipTemp">—°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOMORROW PANEL -->
+        <div class="tab-panel hidden" id="panel-tomorrow">
+          <div class="weather-card secondary-card" id="tomorrowCard"><!-- JS --></div>
+          <div class="hourly-row" id="tomorrowHourly"><!-- JS --></div>
+        </div>
+
+        <!-- NEXT 3 DAYS PANEL -->
+        <div class="tab-panel hidden" id="panel-next3">
+          <div class="days-list" id="daysList"><!-- JS --></div>
+        </div>
+
+      </div><!-- /content -->
+
+    </div><!-- /screen -->
+  </div><!-- /phone-wrap -->
+
+  <script src="app.js"></script>
+</body>
+</html>
