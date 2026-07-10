@@ -8,29 +8,11 @@ const API_KEY  = "e6e08660028463c7a829b5691cf41f49";
 const API_BASE = "https://api.openweathermap.org/data/2.5";
 const GEO_BASE = "https://api.openweathermap.org/geo/1.0";
 
-/* ── Icon map: OWM icon code → Meteocons SVG ── */
+/* ── Icon URL: Use OpenWeatherMap API native icons (reliable) ── */
 function getIconUrl(code) {
-  const map = {
-    "01d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/clear-day.svg",
-    "01n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/clear-night.svg",
-    "02d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/partly-cloudy-day.svg",
-    "02n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/partly-cloudy-night.svg",
-    "03d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/cloudy.svg",
-    "03n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/cloudy.svg",
-    "04d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/overcast-day.svg",
-    "04n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/overcast-night.svg",
-    "09d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/drizzle.svg",
-    "09n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/drizzle.svg",
-    "10d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/partly-cloudy-day-rain.svg",
-    "10n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/partly-cloudy-night-rain.svg",
-    "11d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/thunderstorms-day.svg",
-    "11n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/thunderstorms-night.svg",
-    "13d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/snow.svg",
-    "13n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/snow.svg",
-    "50d": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/mist.svg",
-    "50n": "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/mist.svg",
-  };
-  return map[code] || "https://bmcdn.nl/assets/weather-icons/v3.0/fill/svg/not-available.svg";
+  // Using OpenWeatherMap's native icon service at 4x resolution
+  // This is more reliable than third-party CDNs
+  return `https://openweathermap.org/img/wn/${code}@4x.png`;
 }
 
 /* ── DOM shortcuts ── */
@@ -191,6 +173,18 @@ function showContent() {
   el.content.classList.remove("hidden");
 }
 
+/* ── Image error handler ── */
+function onImageError(imgElement) {
+  // Fallback: use emoji as placeholder if image fails to load
+  imgElement.style.display = "none";
+  const fallback = document.createElement("div");
+  fallback.style.fontSize = "2rem";
+  fallback.style.textAlign = "center";
+  fallback.style.padding = "8px";
+  fallback.textContent = "🌤️";
+  imgElement.parentElement.appendChild(fallback);
+}
+
 /* ── Entry point ── */
 function startLoad(city) {
   showLoader();
@@ -230,6 +224,7 @@ function renderAll(current, forecast, cityName, country) {
   el.cardCondition.textContent = cap(current.weather[0].description);
   el.mainWeatherIcon.src       = getIconUrl(current.weather[0].icon);
   el.mainWeatherIcon.alt       = current.weather[0].description;
+  el.mainWeatherIcon.onerror   = () => onImageError(el.mainWeatherIcon);
   el.mainTemp.textContent      = Math.round(current.main.temp);
 
   // Stats
@@ -278,6 +273,7 @@ function buildHourly(container, list, dayOffset) {
     const img = document.createElement("img");
     img.src = getIconUrl(slot.weather[0].icon);
     img.alt = slot.weather[0].description;
+    img.onerror = () => onImageError(img);
     icoWrap.appendChild(img);
 
     const tmpEl = document.createElement("div");
@@ -489,7 +485,7 @@ function buildTomorrow(forecast) {
       </div>
     </div>
     <div class="sec-right">
-      <div class="sec-icon"><img src="${icon}" alt="${cond}" /></div>
+      <div class="sec-icon"><img src="${icon}" alt="${cond}" onerror="onImageError(this)" /></div>
       <div class="sec-temp">${hi}° / ${lo}°</div>
     </div>
   `;
@@ -537,7 +533,7 @@ function buildNext3(forecast) {
     row.className = "day-row";
     row.innerHTML = `
       <span class="day-name">${name}</span>
-      <div class="day-icon"><img src="${icon}" alt="${cond}" /></div>
+      <div class="day-icon"><img src="${icon}" alt="${cond}" onerror="onImageError(this)" /></div>
       <span class="day-cond">${cond}</span>
       <span class="day-temp">${hi}° <span class="lo">/ ${lo}°</span></span>
     `;

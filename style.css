@@ -1,83 +1,106 @@
-/* ── Reset ─────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; }
-input  { font-family: inherit; }
+/* ════════════════════════════════════════════════════════════════════════════
+   WEATHER APPLICATION — Premium UI & Responsive Design
+   ════════════════════════════════════════════════════════════════════════════ */
 
-/* ── Tokens ─────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────
+   RESET & BASE STYLES
+   ───────────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+button { 
+  font-family: inherit; 
+  cursor: pointer; 
+  border: none; 
+  background: none; 
+}
+input { 
+  font-family: inherit; 
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   CSS VARIABLES — DESIGN TOKENS & THEMING
+   ───────────────────────────────────────────────────────────────────────── */
 :root {
   --ff: 'Figtree', sans-serif;
-
-  /* LIGHT */
-  --bg:           #f0f0f0;
-  --screen-bg:    #f5f5f5;
-  --card-bg:      #ffffff;
-  --card-bg2:     #ececec;
-  --txt-primary:  #111111;
-  --txt-secondary:#666666;
-  --txt-muted:    #aaaaaa;
-  --border:       rgba(0,0,0,0.06);
-  --accent:       #f5a623;
-  --accent-soft:  rgba(245,166,35,0.12);
-  --shadow:       0 2px 16px rgba(0,0,0,0.08);
-  --shadow-card:  0 4px 24px rgba(0,0,0,0.10);
-  --stat-bg:      #f7f7f7;
-  --tab-active:   #111111;
-  --tab-inactive: #999999;
-  --chart-line:   rgba(0,0,0,0.55);
-  --chart-dot:    #ffffff;
-  --chart-dot-border: #111111;
-  --chart-fill-top:   rgba(0,0,0,0.08);
-  --chart-fill-bot:   rgba(0,0,0,0.00);
-  --chart-label:  #888888;
-  --chart-tooltip-bg: #111111;
+  
+  /* LIGHT MODE */
+  --bg:              #f0f0f0;
+  --screen-bg:       #f5f5f5;
+  --card-bg:         #ffffff;
+  --card-bg2:        #ececec;
+  --txt-primary:     #111111;
+  --txt-secondary:   #666666;
+  --txt-muted:       #aaaaaa;
+  --border:          rgba(0,0,0,0.06);
+  --accent:          #f5a623;
+  --accent-soft:     rgba(245,166,35,0.12);
+  --shadow:          0 2px 16px rgba(0,0,0,0.08);
+  --shadow-card:     0 4px 24px rgba(0,0,0,0.10);
+  --stat-bg:         #f7f7f7;
+  --tab-active:      #111111;
+  --tab-inactive:    #999999;
+  --chart-line:      rgba(0,0,0,0.55);
+  --chart-dot:       #ffffff;
+  --chart-dot-border:#111111;
+  --chart-fill-top:  rgba(0,0,0,0.08);
+  --chart-fill-bot:  rgba(0,0,0,0.00);
+  --chart-label:     #888888;
+  --chart-tooltip-bg:#111111;
   --chart-tooltip-txt:#ffffff;
-  --hourly-bg:    #ffffff;
-  --hourly-active-bg:  #111111;
-  --hourly-active-txt: #ffffff;
-  --divider:      rgba(0,0,0,0.07);
-  --input-bg:     #ffffff;
-  --search-border:rgba(0,0,0,0.08);
-  --placeholder:  #bbbbbb;
-  --status-bar:   #111111;
-  --day-row-bg:   #ffffff;
+  --hourly-bg:       #ffffff;
+  --hourly-active-bg: #111111;
+  --hourly-active-txt:#ffffff;
+  --divider:         rgba(0,0,0,0.07);
+  --input-bg:        #ffffff;
+  --search-border:   rgba(0,0,0,0.08);
+  --placeholder:     #bbbbbb;
+  --status-bar:      #111111;
+  --day-row-bg:      #ffffff;
 }
 
 [data-theme="dark"] {
-  --bg:           #1a1a1a;
-  --screen-bg:    #1c1c1e;
-  --card-bg:      #2c2c2e;
-  --card-bg2:     #3a3a3c;
-  --txt-primary:  #f5f5f5;
-  --txt-secondary:#ababab;
-  --txt-muted:    #666666;
-  --border:       rgba(255,255,255,0.07);
-  --accent:       #f5a623;
-  --accent-soft:  rgba(245,166,35,0.14);
-  --shadow:       0 2px 16px rgba(0,0,0,0.40);
-  --shadow-card:  0 4px 28px rgba(0,0,0,0.45);
-  --stat-bg:      #2c2c2e;
-  --tab-active:   #f5f5f5;
-  --tab-inactive: #666666;
-  --chart-line:   rgba(255,255,255,0.55);
-  --chart-dot:    #2c2c2e;
-  --chart-dot-border: #f5f5f5;
-  --chart-fill-top:   rgba(255,255,255,0.10);
-  --chart-fill-bot:   rgba(255,255,255,0.00);
-  --chart-label:  #666666;
-  --chart-tooltip-bg: #f5f5f5;
+  --bg:              #1a1a1a;
+  --screen-bg:       #1c1c1e;
+  --card-bg:         #2c2c2e;
+  --card-bg2:        #3a3a3c;
+  --txt-primary:     #f5f5f5;
+  --txt-secondary:   #ababab;
+  --txt-muted:       #666666;
+  --border:          rgba(255,255,255,0.07);
+  --accent:          #f5a623;
+  --accent-soft:     rgba(245,166,35,0.14);
+  --shadow:          0 2px 16px rgba(0,0,0,0.40);
+  --shadow-card:     0 4px 28px rgba(0,0,0,0.45);
+  --stat-bg:         #2c2c2e;
+  --tab-active:      #f5f5f5;
+  --tab-inactive:    #666666;
+  --chart-line:      rgba(255,255,255,0.45);
+  --chart-dot:       #2c2c2e;
+  --chart-dot-border:#f5f5f5;
+  --chart-fill-top:  rgba(255,255,255,0.10);
+  --chart-fill-bot:  rgba(255,255,255,0.00);
+  --chart-label:     #666666;
+  --chart-tooltip-bg:#f5f5f5;
   --chart-tooltip-txt:#111111;
-  --hourly-bg:    #2c2c2e;
-  --hourly-active-bg:  #f5f5f5;
-  --hourly-active-txt: #111111;
-  --divider:      rgba(255,255,255,0.07);
-  --input-bg:     #2c2c2e;
-  --search-border:rgba(255,255,255,0.08);
-  --placeholder:  #555555;
-  --status-bar:   #f5f5f5;
-  --day-row-bg:   #2c2c2e;
+  --hourly-bg:       #2c2c2e;
+  --hourly-active-bg: #f5f5f5;
+  --hourly-active-txt:#111111;
+  --divider:         rgba(255,255,255,0.07);
+  --input-bg:        #2c2c2e;
+  --search-border:   rgba(255,255,255,0.08);
+  --placeholder:     #555555;
+  --status-bar:      #f5f5f5;
+  --day-row-bg:      #2c2c2e;
 }
 
-/* ── Body ─────────────────────────────────────── */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   BODY & LAYOUT
+   ───────────────────────────────────────────────────────────────────────── */
 body {
   font-family: var(--ff);
   background: var(--bg);
@@ -88,7 +111,9 @@ body {
   transition: background 0.4s ease;
 }
 
-/* ── Phone shell ─────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────
+   PHONE SHELL
+   ───────────────────────────────────────────────────────────────────────── */
 .phone-wrap {
   width: 100%;
   max-width: 390px;
@@ -118,6 +143,7 @@ body {
   .phone-wrap { max-width: 100%; height: 100vh; max-height: 100vh; }
   .screen { border-radius: 0; }
 }
+
 
 /* ── Status bar ─────────────────────────────── */
 .status-bar {
